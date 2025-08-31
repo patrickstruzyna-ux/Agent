@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="5" failures="2" time="1.43">
+  <testsuite name="CLI Tests" tests="5" failures="2" time="1.43">
+    <testcase name="CLI Help" time="0.26"></testcase>
+    <testcase name="CLI Version" time="0.42">
+      <failure message="Test failed">usage: codemaster [-h] {refactor,test,preferences,generate} ...
+codemaster: error: unrecognized arguments: --version
+</failure>
+    </testcase>
+    <testcase name="CLI Analyze" time="0.25">
+      <failure message="Test failed">usage: codemaster [-h] {refactor,test,preferences,generate} ...
+codemaster: error: argument command: invalid choice: 'analyze' (choose from 'refactor', 'test', 'preferences', 'generate')
+</failure>
+    </testcase>
+    <testcase name="CLI Refactor" time="0.24"></testcase>
+    <testcase name="CLI Generate" time="0.25"></testcase>
+  </testsuite>
+</testsuites>

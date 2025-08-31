@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CodeMaster Test Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .header { background: #f0f0f0; padding: 20px; border-radius: 5px; }
+        .summary { margin: 20px 0; }
+        .suite { margin: 20px 0; border: 1px solid #ddd; border-radius: 5px; }
+        .suite-header { background: #f8f9fa; padding: 15px; font-weight: bold; }
+        .suite-content { padding: 15px; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 3px; }
+        .passed { background: #d4edda; border-left: 4px solid #28a745; }
+        .failed { background: #f8d7da; border-left: 4px solid #dc3545; }
+        .stats { display: flex; gap: 20px; }
+        .stat { text-align: center; }
+        .stat-value { font-size: 2em; font-weight: bold; }
+        .stat-label { color: #666; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧪 CodeMaster Comprehensive Test Report</h1>
+        <p>Generated: 2025-06-27T22:46:31.008392</p>
+        <p>Duration: 1.43 seconds</p>
+        <p>Status: <strong>FAILED</strong></p>
+    </div>
+    
+    <div class="summary">
+        <h2>📊 Summary</h2>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Total Tests</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" style="color: #28a745;">3</div>
+                <div class="stat-label">Passed</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" style="color: #dc3545;">2</div>
+                <div class="stat-label">Failed</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">60.0%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="suite">
+        <div class="suite-header">
+            CLI Tests - 3/5 passed (60.0%)
+        </div>
+        <div class="suite-content">
+            <p>Command-line interface testing</p>
+            <p>Duration: 1.43 seconds</p>
+
+            <div class="test-result passed">
+                <strong>✅ CLI Help</strong> (0.26s)
+</div>
+            <div class="test-result failed">
+                <strong>❌ CLI Version</strong> (0.42s)
+<br><code>usage: codemaster [-h] {refactor,test,preferences,generate} ...
+codemaster: error: unrecognized arguments: --version
+...</code></div>
+            <div class="test-result failed">
+                <strong>❌ CLI Analyze</strong> (0.25s)
+<br><code>usage: codemaster [-h] {refactor,test,preferences,generate} ...
+codemaster: error: argument command: invalid choice: 'analyze' (choose from 'refactor', 'test', 'preferences', 'generate')
+...</code></div>
+            <div class="test-result passed">
+                <strong>✅ CLI Refactor</strong> (0.24s)
+</div>
+            <div class="test-result passed">
+                <strong>✅ CLI Generate</strong> (0.25s)
+</div></div></div>
+</body>
+</html>

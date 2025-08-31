@@ -1,0 +1,2 @@
+[console_scripts]
+codemaster = src.cli:cli

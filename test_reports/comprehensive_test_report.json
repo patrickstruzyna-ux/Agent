@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "generated_at": "2025-06-27T22:42:52.942314",
+    "project_root": "C:\\Agent",
+    "total_duration": 1.668921,
+    "system_info": {
+      "python_version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "platform": "win32",
+      "cwd": "C:\\Agent",
+      "timestamp": "2025-06-27T22:42:51.269403",
+      "cpu_count": 8,
+      "memory_total": 16037904384,
+      "disk_usage": 998968913920
+    },
+    "config": {
+      "timeout": 180,
+      "parallel": false,
+      "coverage": true,
+      "verbose": true,
+      "benchmark": true,
+      "generate_html_report": true
+    }
+  },
+  "summary": {
+    "total_suites": 3,
+    "total_tests": 7,
+    "total_passed": 0,
+    "total_failed": 7,
+    "overall_success_rate": 0.0,
+    "status": "FAILED"
+  },
+  "test_suites": [
+    {
+      "name": "Unit Tests",
+      "description": "Individual component testing",
+      "duration": 0.538136,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "success_rate": 0.0,
+      "results": [
+        {
+          "name": "Unit Tests",
+          "success": false,
+          "duration": 0.5371367931365967,
+          "timestamp": "2025-06-27T22:42:51.812528",
+          "error": "ERROR: C:\\Agent\\pytest.ini:73: unexpected line: ']'\n\n",
+          "details": {
+            "command": "C:\\Agent\\venv\\Scripts\\python.exe -m pytest tests/ -m unit or not (integration or e2e or performance) -v --tb=short --durations=10 --cov=src --cov-report=html:test_reports/coverage_unit --cov-report=xml:test_reports/coverage_unit.xml",
+            "return_code": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Integration Tests",
+      "description": "Component interaction testing",
+      "duration": 0.70352,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "success_rate": 0.0,
+      "results": [
+        {
+          "name": "Integration Tests",
+          "success": false,
+          "duration": 0.7015199661254883,
+          "timestamp": "2025-06-27T22:42:52.516048",
+          "error": "ERROR: C:\\Agent\\pytest.ini:73: unexpected line: ']'\n\n",
+          "details": {
+            "command": "C:\\Agent\\venv\\Scripts\\python.exe -m pytest tests/test_integration_comprehensive.py -m integration -v --tb=short",
+            "return_code": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "CLI Tests",
+      "description": "Command-line interface testing",
+      "duration": 0.426266,
+      "total_tests": 5,
+      "passed_tests": 0,
+      "failed_tests": 5,
+      "success_rate": 0.0,
+      "results": [
+        {
+          "name": "CLI Help",
+          "success": false,
+          "duration": 0.09999895095825195,
+          "timestamp": "2025-06-27T22:42:52.620049",
+          "error": "C:\\Agent\\venv\\Scripts\\python.exe: No module named src.cli.__main__; 'src.cli' is a package and cannot be directly executed\n",
+          "details": {
+            "command": "C:\\Agent\\venv\\Scripts\\python.exe -m src.cli --help",
+            "return_code": 1
+          }
+        },
+        {
+          "name": "CLI Version",
+          "success": false,
+          "duration": 0.08500099182128906,
+          "timestamp": "2025-06-27T22:42:52.705050",
+          "error": "C:\\Agent\\venv\\Scripts\\python.exe: No module named src.cli.__main__; 'src.cli' is a package and cannot be directly executed\n",
+          "details": {
+            "command": "C:\\Agent\\venv\\Scripts\\python.exe -m src.cli --version",
+            "return_code": 1
+          }
+        },
+        {
+          "name": "CLI Analyze",
+          "success": false,
+          "duration": 0.08199739456176758,
+          "timestamp": "2025-06-27T22:42:52.787047",
+          "error": "C:\\Agent\\venv\\Scripts\\python.exe: No module named src.cli.__main__; 'src.cli' is a package and cannot be directly executed\n",
+          "details": {
+            "command": "C:\\Agent\\venv\\Scripts\\python.exe -m src.cli analyze --help",
+            "return_code": 1
+          }
+        },
+        {
+          "name": "CLI Refactor",
+          "success": false,
+          "duration": 0.07100105285644531,
+          "timestamp": "2025-06-27T22:42:52.859048",
+          "error": "C:\\Agent\\venv\\Scripts\\python.exe: No module named src.cli.__main__; 'src.cli' is a package and cannot be directly executed\n",
+          "details": {
+            "command": "C:\\Agent\\venv\\Scripts\\python.exe -m src.cli refactor --help",
+            "return_code": 1
+          }
+        },
+        {
+          "name": "CLI Generate",
+          "success": false,
+          "duration": 0.08226752281188965,
+          "timestamp": "2025-06-27T22:42:52.942314",
+          "error": "C:\\Agent\\venv\\Scripts\\python.exe: No module named src.cli.__main__; 'src.cli' is a package and cannot be directly executed\n",
+          "details": {
+            "command": "C:\\Agent\\venv\\Scripts\\python.exe -m src.cli generate --help",
+            "return_code": 1
+          }
+        }
+      ]
+    }
+  ]
+}

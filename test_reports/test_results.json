@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "generated_at": "2025-06-27T22:46:31.008392",
+    "project_root": "C:\\Agent",
+    "total_duration": 1.432763,
+    "system_info": {
+      "python_version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "platform": "win32",
+      "cwd": "C:\\Agent",
+      "timestamp": "2025-06-27T22:46:29.573628",
+      "cpu_count": 8,
+      "memory_total": 16037904384,
+      "disk_usage": 998968913920
+    },
+    "config": {
+      "timeout": 60,
+      "parallel": false,
+      "coverage": true,
+      "verbose": true,
+      "benchmark": true,
+      "generate_html_report": true
+    }
+  },
+  "summary": {
+    "total_suites": 1,
+    "total_tests": 5,
+    "total_passed": 3,
+    "total_failed": 2,
+    "overall_success_rate": 60.0,
+    "status": "FAILED"
+  },
+  "test_suites": [
+    {
+      "name": "CLI Tests",
+      "description": "Command-line interface testing",
+      "duration": 1.431762,
+      "total_tests": 5,
+      "passed_tests": 3,
+      "failed_tests": 2,
+      "success_rate": 60.0,
+      "results": [
+        {
+          "name": "CLI Help",
+          "success": true,
+          "duration": 0.2640838623046875,
+          "timestamp": "2025-06-27T22:46:29.840713",
+          "error": null,
+          "details": {
+            "command": "C:\\Agent\\venv\\Scripts\\python.exe -m src.cli --help",
+            "return_code": 0
+          }
+        },
+        {
+          "name": "CLI Version",
+          "success": false,
+          "duration": 0.4234015941619873,
+          "timestamp": "2025-06-27T22:46:30.265119",
+          "error": "usage: codemaster [-h] {refactor,test,preferences,generate} ...\ncodemaster: error: unrecognized arguments: --version\n",
+          "details": {
+            "command": "C:\\Agent\\venv\\Scripts\\python.exe -m src.cli --version",
+            "return_code": 2
+          }
+        },
+        {
+          "name": "CLI Analyze",
+          "success": false,
+          "duration": 0.2514777183532715,
+          "timestamp": "2025-06-27T22:46:30.517593",
+          "error": "usage: codemaster [-h] {refactor,test,preferences,generate} ...\ncodemaster: error: argument command: invalid choice: 'analyze' (choose from 'refactor', 'test', 'preferences', 'generate')\n",
+          "details": {
+            "command": "C:\\Agent\\venv\\Scripts\\python.exe -m src.cli analyze --help",
+            "return_code": 2
+          }
+        },
+        {
+          "name": "CLI Refactor",
+          "success": true,
+          "duration": 0.24267840385437012,
+          "timestamp": "2025-06-27T22:46:30.760271",
+          "error": null,
+          "details": {
+            "command": "C:\\Agent\\venv\\Scripts\\python.exe -m src.cli refactor --help",
+            "return_code": 0
+          }
+        },
+        {
+          "name": "CLI Generate",
+          "success": true,
+          "duration": 0.24812102317810059,
+          "timestamp": "2025-06-27T22:46:31.008392",
+          "error": null,
+          "details": {
+            "command": "C:\\Agent\\venv\\Scripts\\python.exe -m src.cli generate --help",
+            "return_code": 0
+          }
+        }
+      ]
+    }
+  ]
+}

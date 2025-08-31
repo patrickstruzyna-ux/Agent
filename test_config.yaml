@@ -1,0 +1,368 @@
+# Comprehensive Test Configuration for CodeMaster
+# This file defines test environments, settings, and scenarios
+
+# Global test settings
+global:
+  timeout: 300  # Default timeout in seconds
+  retry_count: 2  # Number of retries for flaky tests
+  parallel_workers: 4  # Number of parallel test workers
+  log_level: INFO
+  capture_output: true
+  generate_reports: true
+
+# Test environments
+environments:
+  development:
+    description: "Local development environment"
+    python_versions: ["3.8", "3.9", "3.10", "3.11"]
+    coverage_threshold: 80
+    performance_baseline: 1.0  # Relative to baseline
+    enable_slow_tests: false
+    
+  ci:
+    description: "Continuous Integration environment"
+    python_versions: ["3.8", "3.11"]
+    coverage_threshold: 85
+    performance_baseline: 1.2  # Allow 20% slower in CI
+    enable_slow_tests: true
+    strict_mode: true
+    
+  production:
+    description: "Production-like testing environment"
+    python_versions: ["3.9", "3.10", "3.11"]
+    coverage_threshold: 90
+    performance_baseline: 0.8  # Must be 20% faster
+    enable_slow_tests: true
+    strict_mode: true
+    security_scan: true
+
+# Test suite configurations
+test_suites:
+  unit:
+    description: "Unit tests for individual components"
+    markers: ["unit"]
+    timeout: 60
+    coverage_required: true
+    parallel: true
+    files:
+      - "tests/test_*.py"
+    exclude:
+      - "tests/test_integration_*.py"
+      - "tests/test_e2e_*.py"
+      - "tests/test_performance_*.py"
+    
+  integration:
+    description: "Integration tests for component interactions"
+    markers: ["integration"]
+    timeout: 180
+    coverage_required: false
+    parallel: false
+    files:
+      - "tests/test_integration_*.py"
+    setup_fixtures:
+      - "temp_project"
+      - "sample_code"
+    
+  e2e:
+    description: "End-to-end workflow tests"
+    markers: ["e2e"]
+    timeout: 300
+    coverage_required: false
+    parallel: false
+    files:
+      - "tests/test_e2e_*.py"
+    setup_fixtures:
+      - "temp_project"
+      - "cli_runner"
+    
+  performance:
+    description: "Performance and benchmark tests"
+    markers: ["performance", "benchmark"]
+    timeout: 600
+    coverage_required: false
+    parallel: false
+    files:
+      - "tests/test_performance_*.py"
+    benchmark_settings:
+      min_rounds: 5
+      max_time: 10.0
+      warmup: true
+    
+  security:
+    description: "Security vulnerability tests"
+    markers: ["security"]
+    timeout: 120
+    tools:
+      - bandit
+      - safety
+      - semgrep
+    
+  compatibility:
+    description: "Cross-platform compatibility tests"
+    markers: ["compatibility"]
+    timeout: 180
+    platforms: ["windows", "linux", "macos"]
+    python_versions: ["3.8", "3.9", "3.10", "3.11"]
+
+# Coverage settings
+coverage:
+  source: ["src"]
+  omit:
+    - "*/tests/*"
+    - "*/test_*.py"
+    - "*/__pycache__/*"
+    - "*/venv/*"
+    - "*/env/*"
+  exclude_lines:
+    - "pragma: no cover"
+    - "def __repr__"
+    - "if self.debug:"
+    - "if settings.DEBUG"
+    - "raise AssertionError"
+    - "raise NotImplementedError"
+    - "if 0:"
+    - "if __name__ == .__main__.:"
+  report_formats:
+    - html
+    - xml
+    - term
+  fail_under: 80
+
+# Performance benchmarks
+benchmarks:
+  baseline_file: "test_reports/performance_baseline.json"
+  comparison_threshold: 0.1  # 10% performance regression threshold
+  memory_threshold: 1.2  # 20% memory usage increase threshold
+  
+  scenarios:
+    small_project:
+      description: "Small project analysis (10 files)"
+      file_count: 10
+      lines_per_file: 100
+      expected_time: 2.0  # seconds
+      expected_memory: 50  # MB
+      
+    medium_project:
+      description: "Medium project analysis (100 files)"
+      file_count: 100
+      lines_per_file: 200
+      expected_time: 15.0
+      expected_memory: 200
+      
+    large_project:
+      description: "Large project analysis (1000 files)"
+      file_count: 1000
+      lines_per_file: 300
+      expected_time: 120.0
+      expected_memory: 500
+
+# Test data configurations
+test_data:
+  sample_projects:
+    python_simple:
+      language: python
+      files: 5
+      complexity: low
+      code_smells: ["long_method", "large_class"]
+      
+    python_complex:
+      language: python
+      files: 20
+      complexity: high
+      code_smells: ["long_method", "large_class", "duplicate_code", "complex_method"]
+      
+    javascript_simple:
+      language: javascript
+      files: 8
+      complexity: medium
+      code_smells: ["long_function", "complex_function"]
+      
+    mixed_project:
+      languages: ["python", "javascript"]
+      files: 15
+      complexity: medium
+      code_smells: ["long_method", "duplicate_code"]
+  
+  code_samples:
+    long_method:
+      language: python
+      lines: 50
+      complexity: high
+      
+    large_class:
+      language: python
+      methods: 20
+      lines: 300
+      
+    duplicate_code:
+      language: python
+      duplicates: 3
+      similarity: 0.8
+
+# Reporting settings
+reports:
+  output_directory: "test_reports"
+  formats:
+    - json
+    - html
+    - junit_xml
+    - coverage_html
+    - coverage_xml
+  
+  html_report:
+    template: "default"
+    include_source: true
+    show_missing: true
+    
+  junit_xml:
+    include_properties: true
+    include_skipped: true
+    
+  notifications:
+    slack:
+      enabled: false
+      webhook_url: ""
+      channel: "#testing"
+    
+    email:
+      enabled: false
+      smtp_server: ""
+      recipients: []
+
+# CI/CD integration
+ci_integration:
+  github_actions:
+    artifact_retention: 30  # days
+    cache_dependencies: true
+    matrix_strategy:
+      os: ["ubuntu-latest", "windows-latest", "macos-latest"]
+      python: ["3.8", "3.9", "3.10", "3.11"]
+    
+  quality_gates:
+    coverage_threshold: 80
+    performance_regression: 10  # percent
+    security_issues: 0
+    code_quality_score: 8.0
+
+# Debugging and development
+debug:
+  verbose_output: false
+  save_temp_files: false
+  log_sql_queries: false
+  profile_tests: false
+  
+  fixtures:
+    cleanup_on_failure: false
+    preserve_test_data: false
+
+# Plugin configurations
+plugins:
+  pytest_html:
+    enabled: true
+    self_contained: true
+    
+  pytest_cov:
+    enabled: true
+    branch: true
+    
+  pytest_benchmark:
+    enabled: true
+    histogram: true
+    
+  pytest_xdist:
+    enabled: true
+    workers: auto
+    
+  pytest_mock:
+    enabled: true
+    
+  pytest_timeout:
+    enabled: true
+    method: thread
+
+# Custom test scenarios
+scenarios:
+  smoke_test:
+    description: "Quick smoke test for basic functionality"
+    suites: ["unit"]
+    markers: ["smoke"]
+    timeout: 60
+    
+  regression_test:
+    description: "Full regression test suite"
+    suites: ["unit", "integration", "e2e"]
+    timeout: 1800
+    
+  performance_test:
+    description: "Performance and load testing"
+    suites: ["performance"]
+    timeout: 3600
+    
+  security_audit:
+    description: "Security vulnerability assessment"
+    suites: ["security"]
+    tools: ["bandit", "safety", "semgrep"]
+    
+  compatibility_check:
+    description: "Cross-platform compatibility verification"
+    suites: ["compatibility"]
+    platforms: ["windows", "linux", "macos"]
+
+# Test execution strategies
+execution:
+  strategies:
+    fast:
+      description: "Fast feedback for development"
+      suites: ["unit"]
+      parallel: true
+      coverage: false
+      
+    standard:
+      description: "Standard test execution"
+      suites: ["unit", "integration"]
+      parallel: true
+      coverage: true
+      
+    comprehensive:
+      description: "Full comprehensive testing"
+      suites: ["unit", "integration", "e2e", "performance"]
+      parallel: false
+      coverage: true
+      
+    nightly:
+      description: "Nightly comprehensive testing with security"
+      suites: ["unit", "integration", "e2e", "performance", "security", "compatibility"]
+      parallel: false
+      coverage: true
+      security_scan: true
+
+# Resource limits
+resources:
+  memory_limit: "2GB"
+  cpu_limit: 4
+  disk_space: "1GB"
+  network_timeout: 30
+  
+  cleanup:
+    temp_files: true
+    test_databases: true
+    cache_files: true
+    log_files: false
+
+# Monitoring and metrics
+monitoring:
+  collect_metrics: true
+  metrics_endpoint: ""
+  
+  metrics:
+    - test_duration
+    - test_count
+    - failure_rate
+    - coverage_percentage
+    - memory_usage
+    - cpu_usage
+  
+  alerts:
+    failure_rate_threshold: 5  # percent
+    duration_increase_threshold: 20  # percent
+    coverage_drop_threshold: 5  # percent

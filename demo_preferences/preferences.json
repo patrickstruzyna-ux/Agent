@@ -1,0 +1,42 @@
+{
+  "preferences": {
+    "coding_style:indentation": {
+      "category": "coding_style",
+      "key": "indentation",
+      "value": "spaces_4",
+      "confidence": 0.6999999999999998,
+      "source": "project_analysis",
+      "timestamp": "2025-06-27T19:17:51.308858",
+      "context": "",
+      "usage_count": 4,
+      "last_used": "2025-06-27T19:18:46.785169"
+    },
+    "coding_style:quotes": {
+      "category": "coding_style",
+      "key": "quotes",
+      "value": "double",
+      "confidence": 0.6,
+      "source": "project_analysis",
+      "timestamp": "2025-06-27T19:17:51.308858",
+      "context": "",
+      "usage_count": 4,
+      "last_used": "2025-06-27T19:18:46.785169"
+    },
+    "naming_conventions:variable_naming": {
+      "category": "naming_conventions",
+      "key": "variable_naming",
+      "value": "snake_case",
+      "confidence": 0.9,
+      "source": "user_feedback",
+      "timestamp": "2025-06-27T19:18:14.984380",
+      "context": {
+        "source": "user_input"
+      },
+      "usage_count": 3,
+      "last_used": "2025-06-27T19:18:46.785169"
+    }
+  },
+  "patterns": {},
+  "export_timestamp": "2025-06-27T19:18:46.794171",
+  "version": "1.0"
+}

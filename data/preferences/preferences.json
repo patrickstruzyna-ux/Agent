@@ -1,0 +1,33 @@
+{
+  "preferences": {
+    "naming_conventions:variable_naming": {
+      "category": "naming_conventions",
+      "key": "variable_naming",
+      "value": "snake_case",
+      "confidence": 0.9,
+      "source": "user_feedback",
+      "timestamp": "2025-06-27T17:15:00.236536",
+      "context": {
+        "language": "python"
+      },
+      "usage_count": 7,
+      "last_used": "2025-06-27T17:25:51.083370"
+    },
+    "language_features:variable_declaration": {
+      "category": "language_features",
+      "key": "variable_declaration",
+      "value": "const_preferred",
+      "confidence": 0.9,
+      "source": "user_feedback",
+      "timestamp": "2025-06-27T17:23:38.535948",
+      "context": {
+        "language": "javascript"
+      },
+      "usage_count": 2,
+      "last_used": "2025-06-27T17:25:50.851178"
+    }
+  },
+  "patterns": {},
+  "export_timestamp": "2025-06-27T22:46:17.747717",
+  "version": "1.0"
+}
